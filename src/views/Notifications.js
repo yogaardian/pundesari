@@ -1,318 +1,160 @@
 import React from "react";
-// react plugin for creating notifications over the dashboard
-import NotificationAlert from "react-notification-alert";
 // react-bootstrap components
 import {
-  Alert,
-  Badge,
   Button,
   Card,
-  Modal,
-  Navbar,
-  Nav,
   Container,
   Row,
   Col,
+  Form,
 } from "react-bootstrap";
 
 function Notifications() {
-  const [showModal, setShowModal] = React.useState(false);
-  const notificationAlertRef = React.useRef(null);
-  const notify = (place) => {
-    var color = Math.floor(Math.random() * 5 + 1);
-    var type;
-    switch (color) {
-      case 1:
-        type = "primary";
-        break;
-      case 2:
-        type = "success";
-        break;
-      case 3:
-        type = "danger";
-        break;
-      case 4:
-        type = "warning";
-        break;
-      case 5:
-        type = "info";
-        break;
-      default:
-        break;
-    }
-    var options = {};
-    options = {
-      place: place,
-      message: (
-        <div>
-          <div>
-            Welcome to <b>Light Bootstrap Dashboard React</b> - a beautiful
-            freebie for every web developer.
-          </div>
-        </div>
-      ),
-      type: type,
-      icon: "nc-icon nc-bell-55",
-      autoDismiss: 7,
-    };
-    notificationAlertRef.current.notificationAlert(options);
-  };
   return (
     <>
-      <div className="rna-container">
-        <NotificationAlert ref={notificationAlertRef} />
-      </div>
       <Container fluid>
-        <Card>
-          <Card.Header>
-            <Card.Title as="h4">Notifications</Card.Title>
-            <p className="card-category">
-              Handcrafted by our friend and colleague{" "}
-              <a
-                href="https://github.com/EINazare"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Nazare Emanuel-Ioan
-              </a>
-              . Please checkout the{" "}
-              <a
-                href="https://github.com/creativetimofficial/react-notification-alert"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                full documentation.
-              </a>
-            </p>
-          </Card.Header>
-          <Card.Body>
-            <Row>
-              <Col md="6">
-                <h5>
-                  <small>Notifications Style</small>
-                </h5>
-                <Alert variant="info">
-                  <span>This is a plain notification</span>
-                </Alert>
-                <Alert variant="info">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
-                  <span>This is a notification with close button.</span>
-                </Alert>
-                <Alert className="alert-with-icon" variant="info">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
-                  <span
-                    data-notify="icon"
-                    className="nc-icon nc-bell-55"
-                  ></span>
+        <Row>
+          <Col md="12">
+            <h3 className="mb-4">Pengaturan</h3>
+          </Col>
+        </Row>
+
+        <Row>
+          {/* Left Column - Profile */}
+          <Col md="6">
+            <Card className="card-user">
+              <Card.Header>
+                <Card.Title as="h5">Profileku</Card.Title>
+              </Card.Header>
+              <Card.Body>
+                {/* Profile Section */}
+                <div className="text-center mb-4">
+                  <div style={{ position: "relative", display: "inline-block" }}>
+                    <img
+                      alt="profile"
+                      className="avatar border-gray"
+                      src={require("assets/img/faces/face-3.jpg")}
+                      style={{ width: "80px", height: "80px", borderRadius: "50%" }}
+                    />
+                    <Button
+                      variant="link"
+                      size="sm"
+                      style={{
+                        position: "absolute",
+                        bottom: 0,
+                        right: 0,
+                        backgroundColor: "white",
+                        borderRadius: "50%",
+                        padding: "4px 8px",
+                      }}
+                    >
+                      <i className="nc-icon nc-settings-tool-66"></i>
+                    </Button>
+                  </div>
+                  <h5 className="mt-3 mb-1">Asep Admin</h5>
+                  <p className="text-muted mb-1">asep.admin99@gmail.com</p>
+                  <p className="text-muted">08145901240118</p>
+                </div>
+
+                {/* Activity Section */}
+                <hr />
+                <h6 className="mt-3 mb-3">Aktivitas BankTrash</h6>
+                <div className="menu-item mb-2" style={{ padding: "12px", borderBottom: "1px solid #eee", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span>
-                    This is a notification with close button and icon.
+                    <i className="nc-icon nc-pin-3 mr-2"></i>
+                    Alamat Tersimpan
                   </span>
-                </Alert>
-                <Alert className="alert-with-icon" variant="info">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
-                  <span
-                    data-notify="icon"
-                    className="nc-icon nc-bell-55"
-                  ></span>
+                  <i className="nc-icon nc-stre-right"></i>
+                </div>
+                <div className="menu-item mb-2" style={{ padding: "12px", borderBottom: "1px solid #eee", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span>
-                    This is a notification with close button and icon and have
-                    many lines. You can see that the icon and the close button
-                    are always vertically aligned. This is a beautiful
-                    notification. So you don't have to worry about the style.
+                    <i className="nc-icon nc-chart-pie-35 mr-2"></i>
+                    Aktivitas
                   </span>
-                </Alert>
-              </Col>
-              <Col md="6">
-                <h5>
-                  <small>Notification States</small>
-                </h5>
-                <Alert variant="primary">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
+                  <i className="nc-icon nc-stre-right"></i>
+                </div>
+
+                {/* Other Section */}
+                <h6 className="mt-4 mb-3">Lainnya</h6>
+                <div className="menu-item mb-2" style={{ padding: "12px", borderBottom: "1px solid #eee", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span>
-                    <b>Primary -</b>
-                    This is a regular notification made with ".alert-primary"
+                    <i className="nc-icon nc-support-17 mr-2"></i>
+                    Bantuan dan laporan
                   </span>
-                </Alert>
-                <Alert variant="info">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
+                  <i className="nc-icon nc-stre-right"></i>
+                </div>
+                <div className="menu-item mb-2" style={{ padding: "12px", borderBottom: "1px solid #eee", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span>
-                    <b>Info -</b>
-                    This is a regular notification made with ".alert-info"
+                    <i className="nc-icon nc-notes mr-2"></i>
+                    Ketentuan layanan
                   </span>
-                </Alert>
-                <Alert variant="success">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
+                  <i className="nc-icon nc-stre-right"></i>
+                </div>
+                <div className="menu-item mb-2" style={{ padding: "12px", borderBottom: "1px solid #eee", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span>
-                    <b>Success -</b>
-                    This is a regular notification made with ".alert-success"
+                    <i className="nc-icon nc-simple-delete mr-2"></i>
+                    Hapus akun
                   </span>
-                </Alert>
-                <Alert variant="warning">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
+                  <i className="nc-icon nc-stre-right"></i>
+                </div>
+                <div className="menu-item" style={{ padding: "12px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span>
-                    <b>Warning -</b>
-                    This is a regular notification made with ".alert-warning"
+                    <i className="nc-icon nc-button-power mr-2"></i>
+                    Keluar
                   </span>
-                </Alert>
-                <Alert variant="danger">
-                  <button
-                    aria-hidden={true}
-                    className="close"
-                    data-dismiss="alert"
-                    type="button"
-                  >
-                    <i className="nc-icon nc-simple-remove"></i>
-                  </button>
-                  <span>
-                    <b>Danger -</b>
-                    This is a regular notification made with ".alert-danger"
-                  </span>
-                </Alert>
-              </Col>
-            </Row>
-            <br></br>
-            <br></br>
-            <div className="places-buttons">
-              <Row>
-                <Col className="offset-md-3 text-center" md="6">
-                  <Card.Title as="h4">Notifications Places</Card.Title>
-                  <p className="card-category">
-                    <small>Click to view notifications</small>
-                  </p>
-                </Col>
-              </Row>
-              <Row className="justify-content-center">
-                <Col lg="3" md="3">
-                  <Button block onClick={() => notify("tl")} variant="default">
-                    Top Left
-                  </Button>
-                </Col>
-                <Col lg="3" md="3">
-                  <Button block onClick={() => notify("tc")} variant="default">
-                    Top Center
-                  </Button>
-                </Col>
-                <Col lg="3" md="3">
-                  <Button block onClick={() => notify("tr")} variant="default">
-                    Top Right
-                  </Button>
-                </Col>
-              </Row>
-              <Row className="justify-content-center">
-                <Col lg="3" md="3">
-                  <Button block onClick={() => notify("bl")} variant="default">
-                    Bottom Left
-                  </Button>
-                </Col>
-                <Col lg="3" md="3">
-                  <Button block onClick={() => notify("bc")} variant="default">
-                    Bottom Center
-                  </Button>
-                </Col>
-                <Col lg="3" md="3">
-                  <Button block onClick={() => notify("br")} variant="default">
-                    Bottom Right
-                  </Button>
-                </Col>
-              </Row>
-            </div>
-            <Row>
-              <Col className="text-center" md="12">
-                <h4 className="title">Modal</h4>
-                <Button
-                  className="btn-fill btn-wd"
-                  variant="info"
-                  onClick={() => setShowModal(true)}
-                >
-                  Launch Modal Mini
-                </Button>
-              </Col>
-            </Row>
-          </Card.Body>
-        </Card>
-        {/* Mini Modal */}
-        <Modal
-          className="modal-mini modal-primary"
-          show={showModal}
-          onHide={() => setShowModal(false)}
-        >
-          <Modal.Header className="justify-content-center">
-            <div className="modal-profile">
-              <i className="nc-icon nc-bulb-63"></i>
-            </div>
-          </Modal.Header>
-          <Modal.Body className="text-center">
-            <p>Always have an access to your profile</p>
-          </Modal.Body>
-          <div className="modal-footer">
-            <Button
-              className="btn-simple"
-              type="button"
-              variant="link"
-              onClick={() => setShowModal(false)}
-            >
-              Back
-            </Button>
-            <Button
-              className="btn-simple"
-              type="button"
-              variant="link"
-              onClick={() => setShowModal(false)}
-            >
-              Close
-            </Button>
-          </div>
-        </Modal>
-        {/* End Modal */}
+                  <i className="nc-icon nc-stre-right"></i>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+
+          {/* Right Column - Change Password */}
+          <Col md="6">
+            <Card>
+              <Card.Header>
+                <Card.Title as="h5">Ubah Password</Card.Title>
+              </Card.Header>
+              <Card.Body>
+                <Form>
+                  <Form.Group>
+                    <Form.Label>Password Lama</Form.Label>
+                    <Form.Control
+                      placeholder="Masukkan password lama"
+                      type="password"
+                    />
+                  </Form.Group>
+
+                  <Form.Group>
+                    <Form.Label>Password Baru</Form.Label>
+                    <Form.Control
+                      placeholder="Masukkan password baru"
+                      type="password"
+                    />
+                  </Form.Group>
+
+                  <Form.Group>
+                    <Form.Label>Konfirmasi Password</Form.Label>
+                    <Form.Control
+                      placeholder="Masukkan konfirmasi password baru"
+                      type="password"
+                    />
+                  </Form.Group>
+
+                  <div className="mt-4">
+                    <Button
+                      variant="primary"
+                      className="btn-fill"
+                      block
+                    >
+                      <i className="nc-icon nc-check-2 mr-2"></i>
+                      Simpan Perubahan
+                    </Button>
+                  </div>
+                </Form>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
       </Container>
     </>
   );

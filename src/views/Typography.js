@@ -1,16 +1,7 @@
 import React from "react";
 
 // react-bootstrap components
-import {
-  Badge,
-  Button,
-  Card,
-  Navbar,
-  Nav,
-  Container,
-  Row,
-  Col,
-} from "react-bootstrap";
+import { Card, Container, Row, Col, Button, Form, InputGroup, Table } from "react-bootstrap";
 
 function Typography() {
   return (
@@ -20,121 +11,120 @@ function Typography() {
           <Col md="12">
             <Card>
               <Card.Header>
-                <Card.Title as="h4">Light Bootstrap Table Heading</Card.Title>
-                <p className="card-category">
-                  Created using Montserrat Font Family
-                </p>
+                <Card.Title as="h4">Data Sampah</Card.Title>
+                <p className="card-category">Total sampah = 5 sampah</p>
               </Card.Header>
               <Card.Body>
-                <div className="typography-line">
-                  <h1>
-                    <span>Header 1</span>
-                    The Life of Light Bootstrap Dashboard React
-                  </h1>
+                <Row className="align-items-center mb-3">
+                  <Col md="4" className="mb-2 mb-md-0">
+                    <Button variant="success" className="btn-fill">
+                      + Tambah Harga
+                    </Button>
+                  </Col>
+                  <Col md="5" className="mb-2 mb-md-0">
+                    <InputGroup>
+                      <Form.Control placeholder="Cari Jenis Sampah" type="text" />
+                    </InputGroup>
+                  </Col>
+                  <Col md="3" className="text-md-right">
+                    <Button variant="outline-secondary">Filter</Button>
+                  </Col>
+                </Row>
+                <div className="table-responsive">
+                  <Table className="table-hover table-striped">
+                    <thead>
+                      <tr>
+                        <th className="border-0">Kategori</th>
+                        <th className="border-0">Jenis Sampah</th>
+                        <th className="border-0">Harga / Kg</th>
+                        <th className="border-0">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Anorganik</td>
+                        <td>PET</td>
+                        <td>Rp 4.000</td>
+                        <td>
+                          <Button variant="warning" size="sm" className="mr-2">
+                            Edit
+                          </Button>
+                          <Button variant="danger" size="sm">
+                            Hapus
+                          </Button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Anorganik</td>
+                        <td>HDPE (botol sabun)</td>
+                        <td>Rp 3.500</td>
+                        <td>
+                          <Button variant="warning" size="sm" className="mr-2">
+                            Edit
+                          </Button>
+                          <Button variant="danger" size="sm">
+                            Hapus
+                          </Button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Anorganik</td>
+                        <td>PVC</td>
+                        <td>Rp 1.500</td>
+                        <td>
+                          <Button variant="warning" size="sm" className="mr-2">
+                            Edit
+                          </Button>
+                          <Button variant="danger" size="sm">
+                            Hapus
+                          </Button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Anorganik</td>
+                        <td>LDPE (kantong kresek)</td>
+                        <td>Rp 1.200</td>
+                        <td>
+                          <Button variant="warning" size="sm" className="mr-2">
+                            Edit
+                          </Button>
+                          <Button variant="danger" size="sm">
+                            Hapus
+                          </Button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Anorganik</td>
+                        <td>Plastik Campur</td>
+                        <td>Rp 1.000</td>
+                        <td>
+                          <Button variant="warning" size="sm" className="mr-2">
+                            Edit
+                          </Button>
+                          <Button variant="danger" size="sm">
+                            Hapus
+                          </Button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </Table>
                 </div>
-                <div className="typography-line">
-                  <h2>
-                    <span>Header 2</span>
-                    The Life of Light Bootstrap Dashboard React
-                  </h2>
-                </div>
-                <div className="typography-line">
-                  <h3>
-                    <span>Header 3</span>
-                    The Life of Light Bootstrap Dashboard React
-                  </h3>
-                </div>
-                <div className="typography-line">
-                  <h4>
-                    <span>Header 4</span>
-                    The Life of Light Bootstrap Dashboard React
-                  </h4>
-                </div>
-                <div className="typography-line">
-                  <h5>
-                    <span>Header 5</span>
-                    The Life of Light Bootstrap Dashboard React
-                  </h5>
-                </div>
-                <div className="typography-line">
-                  <h6>
-                    <span>Header 6</span>
-                    The Life of Light Bootstrap Dashboard React
-                  </h6>
-                </div>
-                <div className="typography-line">
-                  <p>
-                    <span>Paragraph</span>I will be the leader of a company that
-                    ends up being worth billions of dollars, because I got the
-                    answers. I understand culture. I am the nucleus. I think
-                    that’s a responsibility that I have, to push possibilities,
-                    to show people, this is the level that things could be at.
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <span>Quote</span>
-                  <blockquote>
-                    <p className="blockquote blockquote-primary">
-                      "I will be the leader of a company that ends up being
-                      worth billions of dollars, because I got the answers. I
-                      understand culture. I am the nucleus. I think that’s a
-                      responsibility that I have, to push possibilities, to show
-                      people, this is the level that things could be at."{" "}
-                      <br></br>
-                      <br></br>
-                      <small>- Noaa</small>
-                    </p>
-                  </blockquote>
-                </div>
-                <div className="typography-line">
-                  <span>Muted Text</span>
-                  <p className="text-muted">
-                    I will be the leader of a company that ends up being worth
-                    billions of dollars, because I got the answers...
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <span>Primary Text</span>
-                  <p className="text-primary">
-                    I will be the leader of a company that ends up being worth
-                    billions of dollars, because I got the answers...
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <span>Info Text</span>
-                  <p className="text-info">
-                    I will be the leader of a company that ends up being worth
-                    billions of dollars, because I got the answers...
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <span>Success Text</span>
-                  <p className="text-success">
-                    I will be the leader of a company that ends up being worth
-                    billions of dollars, because I got the answers...
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <span>Warning Text</span>
-                  <p className="text-warning">
-                    I will be the leader of a company that ends up being worth
-                    billions of dollars, because I got the answers...
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <span>Danger Text</span>
-                  <p className="text-danger">
-                    I will be the leader of a company that ends up being worth
-                    billions of dollars, because I got the answers...
-                  </p>
-                </div>
-                <div className="typography-line">
-                  <h2>
-                    <span>Small Tag</span>
-                    Header with small subtitle <br></br>
-                    <small>Use "small" tag for the headers</small>
-                  </h2>
-                </div>
+                <Row className="align-items-center mt-3">
+                  <Col>
+                    <nav>
+                      <ul className="pagination mb-0">
+                        <li className="page-item active"><a className="page-link" href="#">1</a></li>
+                        <li className="page-item"><a className="page-link" href="#">2</a></li>
+                        <li className="page-item"><a className="page-link" href="#">3</a></li>
+                        <li className="page-item"><a className="page-link" href="#">4</a></li>
+                        <li className="page-item"><a className="page-link" href="#">&gt;</a></li>
+                      </ul>
+                    </nav>
+                  </Col>
+                  <Col className="text-right">
+                    <p className="mb-0">Menampilkan 1-5 dari 5 jenis</p>
+                  </Col>
+                </Row>
               </Card.Body>
             </Card>
           </Col>
